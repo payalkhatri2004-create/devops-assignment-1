@@ -1,3 +1,6 @@
+NAME: Payal Alias Nandani
+Roll no: 15506
+
 ## PART 1, Task 1
 Problem 1: Siloed teams and blame culture. Developers and operations work separately with conflicting goals (speed vs. stability), leading to finger-pointing when releases fail. 
 DevOps Fix: Shared ownership and blameless postmortems where both teams collaborate across the full lifecycle.
