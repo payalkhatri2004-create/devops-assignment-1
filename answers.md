@@ -357,8 +357,49 @@ EXPLANATION:
 
 ## PART 4, Task 3
 COMMANDS:
+cd ~
+git clone git@github.com:payalkhatri2004-create/<fork-name>.git partner-repo
+cd ~/partner-repo
+git checkout -b add-payal-tip
+mkdir -p tips
+cat << 'EOF' > tips/payal.md
+1. Always run git pull before starting new work to avoid merge conflicts.
+2. Automate repetitive server checks using Bash scripts and cron jobs.
+3. Keep commits small and focused on one task at a time.
+EOF
+git add tips/payal.md
+git commit -m "Add DevOps tips from Payal"
+git push -u origin add-payal-tip
+cd ~/devops-assignment-1
+git pull
 
 OUTPUTS:
+Cloning into 'partner-repo'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), done.
+
+Switched to a new branch 'add-payal-tip'
+
+Committer: Payal khatri <payalkhatri@Payalkhatri.myguest.virtualbox.org>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/payal.md
+
+
+#LINKS https://github.com/Anand1khatri/devops-assignment-1/pull/1, https://github.com/payalkhatri2004-create/devops-assignment-1/pull/2
 
 EXPLANATION:
 I forked my partner's repository, added tips/payal.md on a new branch add-payal-tip, and opened a Pull Request. I also reviewed my partner's Pull Request on my repository by leaving line-specific feedback comments, approving it, and merging it into main.
