@@ -60,6 +60,7 @@ archive  reports
 
 
 EXPLANATION:
+The mkdir -p command creates the entire nested directory path in one step, automatically creating any missing parent directories without returning an error if they already exist. Running ls -R ~/assignment/linux recursively lists all subdirectories to verify that both reports and archive were created inside data.
 
 
 ## PART 2, Task 2
@@ -97,6 +98,8 @@ ERROR disk full
 ERROR disk full
 
 EXPLANATION:
+printf creates server.log with the sample log entries. Piping grep "ERROR" server.log into wc -l counts the number of lines containing ERROR (5), and doing the same for WARN counts 2 lines. Chaining two grep commands with a pipe (grep "ERROR" server.log | grep "disk") filters the log to display only the 3 lines that contain both words.
+
 
 ## PART 2, Task 4
 COMMANDS:
@@ -164,7 +167,7 @@ Payal Khatri
 payalkhatri2004@gmail.com
 
 EXPLANATION:
-
+printf creates server.log with the sample log entries. Piping grep "ERROR" server.log into wc -l counts the number of lines containing ERROR (5), and doing the same for WARN counts 2 lines. Chaining two grep commands with a pipe (grep "ERROR" server.log | grep "disk") filters the log to display only the 3 lines that contain both words.
 
 
 ## PART 3, Task 2
@@ -188,6 +191,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 
 EXPLANATION:
+printf creates server.log with the sample log entries. Piping grep "ERROR" server.log into wc -l counts the number of lines containing ERROR (5), and doing the same for WARN counts 2 lines. Chaining two grep commands with a pipe (grep "ERROR" server.log | grep "disk") filters the log to display only the 3 lines that contain both words.
 
 
 ## PART 3, Task 3
@@ -220,6 +224,12 @@ On branch main
 nothing to commit, working tree clean
 
 EXPLANATION:
+After editing README.md (first git status): The change is in the working directory (modified, unstaged).
+
+After git add README.md (second git status): The change is in the staging area (staged and ready to commit).
+
+After git commit (third git status): The change is permanently saved in the repository (commit history), and the working tree is clean.
+
 
 
 ## PART 3, Task 4
@@ -252,6 +262,7 @@ b09305c (HEAD -> main, origin/main) Update README.md with title
 
 
 EXPLANATION:
+git remote add origin connects the local repository to the empty GitHub repository over SSH. git push -u origin main uploads the main branch and sets it as the default upstream branch, while git remote -v and git log --oneline confirm the remote URL and commit history.
 
 
 ## PART 4, Task 1
@@ -350,6 +361,8 @@ COMMANDS:
 OUTPUTS:
 
 EXPLANATION:
+I forked my partner's repository, added tips/payal.md on a new branch add-payal-tip, and opened a Pull Request. I also reviewed my partner's Pull Request on my repository by leaving line-specific feedback comments, approving it, and merging it into main.
+
 
 ## PART 4, Task 4
 COMMANDS:
@@ -374,6 +387,8 @@ To github.com:payalkhatri2004-create/devops-assignment-1.git
 
 Issue link:https://github.com/payalkhatri2004-create/devops-assignment-1/issues/1
 EXPLANATION:
+I created Issue #1 titled "Add Part 6 notes" with the documentation label on GitHub, then pushed a commit to main containing Closes #1 in the commit message, which automatically closed the issue and linked it to the commit.
+
 
 ## PART 5, Task 1
 COMMANDS:
@@ -534,6 +549,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 
 EXPLANATION:
+The script uses command substitution $(...) to store the system hostname and current date (YYYY-MM-DD) in variables, prints them alongside $USER, and displays root filesystem disk usage in human-readable form using df -h /.
 
 
 ## PART 6, Task 2
@@ -587,11 +603,78 @@ Error: Source folder /home/payalkhatri/assignment/linux does not exist.
 
 
 EXPLANATION:
+When ~/assignment/linux exists, the script creates ~/assignment/backups if missing, compresses the folder into a timestamped .tar.gz archive, and exits with code 0. When the source folder is missing, it prints an error message to standard error and exits with code 1, as confirmed by echo $?.
+
 
 ## PART 6, Task 3
 COMMANDS:
+cat << 'EOF' > ~/devops-assignment-1/scripts/site_check.sh
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$CODE" -eq 200 ]; then
+    echo "OK"
+    exit 0
+else
+    echo "FAIL ($CODE)"
+    exit 1
+fi
+EOF
+
+chmod +x ~/devops-assignment-1/scripts/site_check.sh
+
+sudo systemctl start apache2
+~/devops-assignment-1/scripts/site_check.sh
+echo $?
+
+sudo systemctl stop apache2
+~/devops-assignment-1/scripts/site_check.sh
+echo $?
 
 OUTPUTS:
+OK
+0
+FAIL (000)
+1
+EXPLANATION:
+curl -s -o /dev/null -w "%{http_code}" silently discards the webpage body and returns only the HTTP status code. With apache2 running, it receives 200, prints OK, and exits with 0; with apache2 stopped, it receives 000, prints FAIL (000), and exits with 1.
+
+
+## PART 6, Task 4
+COMMANDS:
+systemctl status cron          
+crontab -e
+crontab -l
+tail ~/assignment/cron.log
+
+OUTPUTS:
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+
+*/2 * * * * /home/payalkhatri/devops-assignment-1/scripts/site_check.sh >> /home/payalkhatri/assignment/cron.log 2>&1
+
+OK
 
 EXPLANATION:
-
+The cron entry */2 * * * * /home/payalkhatri/devops-assignment-1/scripts/site_check.sh >> /home/payalkhatri/assignment/cron.log 2>&1 runs site_check.sh every 2 minutes using absolute paths and appends both standard output and errors to cron.log.
